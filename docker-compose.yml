@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  plant-disease-api:
+    build: .
+    container_name: plant-disease-detection
+    ports:
+      - "5000:5000"
+    environment:
+      - FLASK_DEBUG=False
+      - HOST=0.0.0.0
+      - PORT=5000
+      - LOG_LEVEL=INFO
+    volumes:
+      - ./static/uploads:/app/static/uploads
+      - ./logs:/app/logs
+    networks:
+      - plant-disease-network
+    restart: unless-stopped
+
+networks:
+  plant-disease-network:
+    driver: bridge
